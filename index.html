@@ -1,4 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UrbanVogue - Fashion Store</title>
+    <style>
+        body {
+            background-color: #eadbc8;
+            color: #30231f;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header {
+            background-color: #a77d65;
+            padding: 15px 5%;
+        }
+        .small-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+        .logo {
+            display: block;
+            font-size: 30px;
+        }
+        nav {
+            background-color: #e5d4c0;
+            display: flex;
+            justify-content: center;
+            gap: 55px;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        nav a:hover {
+            color: #a77d65;
+        }
+        .page {
+            width: 90%;
+            max-width: 1100px;
+            margin: 35px auto 65px;
+            scroll-margin-top: 65px;
+        }
+        .heading {
+            background-color: #795649;
+            color: #f7eee5;
+            text-align: center;
+            padding: 12px;
+            margin-bottom: 22px;
+        }
+        .heading h1 {
+            font-size: 30px;
+            font-weight: 500;
+        }
+        .heading p {
+            font-size: 14px;
+            font-style: italic;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            min-height: 430px;
+        }
+        .hero-text {
+            background-color: #ddc7ae;
+            border: 2px solid #9d775f;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .hero-text h1 {
+            font-size: 65px;
+            line-height: 1;
+            font-weight: 500;
+            margin: 15px 0;
+        }
+        .hero-text p {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+        .hero-image {
+            background-image: url('home page.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 430px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #795649;
+            color: white;
+            padding: 11px 22px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            text-align: center;
+        }
+        .btn:hover {
+            background-color: #5e4036;
+        }
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        .category {
+            text-align: center;
+        }
+        .category img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+        }
+        .category h2 {
+            font-size: 24px;
+            font-weight: 500;
+            margin: 10px;
+        }
+        .category p {
+            font-size: 16px;
+            color: #806d63;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        .product {
+            background-color: #f3e9dc;
+            padding: 8px;
+            text-align: center;
+        }
+        .product img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+        }
+        .product h3 {
+            background-color: #795649;
+            color: white;
+            padding: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+        .price {
+            font-size: 18px;
+            margin: 9px;
+        }
+        .product .btn {
+            display: block;
+            width: 100%;
+        }
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+        }
+        .cart-product {
+            display: flex;
+            gap: 20px;
+            background-color: #f3e9dc;
+            padding: 12px;
+        }
+        .cart-product img {
+            width: 150px;
+            height: 190px;
+            object-fit: cover;
+        }
+        .cart-product h2 {
+            font-size: 26px;
+            font-weight: 500;
+            margin-top: 25px;
+        }
+        .cart-product p {
+            font-size: 18px;
+            margin: 8px 0;
+        }
+        .remove {
+            font-size: 13px;
+            color: #806d63;
+            text-decoration: underline;
+        }
+        .summary {
+            background-color: #e3d4c4;
+            padding: 22px;
+        }
+        .summary h2 {
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 11px 0;
+            border-bottom: 1px solid #d5c2ae;
+            font-size: 18px;
+        }
+        .total {
+            font-size: 22px;
+            border: none;
+        }
+        .summary .btn {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 25px;
+        }
+        .address {
+            background-color: #e3d4c4;
+            padding: 22px;
+        }
+        .address h2 {
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        .address label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            margin: 12px 0 5px;
+        }
+        .address input {
+            width: 100%;
+            padding: 10px;
+            background-color: #f5ece2;
+            border: 1px solid #cdb9a5;
+            outline: none;
+        }
+        .address input:focus {
+            border-color: #795649;
+        }
+        .checkout-summary {
+            background-color: #e3d4c4;
+            padding: 22px;
+        }
+        .checkout-summary h2 {
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        .checkout-summary .btn {
+            width: 100%;
+            margin-top: 15px;
+        }
+        footer {
+            background-color: #795649;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="small-title">THE EVERYDAY EDIT</span>
+        <a href="#home" class="logo">UrbanVogue</a>
+    </header>
 
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Shop</a>
+        <a href="#about">About</a>
+        <a href="#checkout">Contact</a>
+    </nav>
 
 
 
